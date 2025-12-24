@@ -7,42 +7,34 @@
     "spacing": 4, // Gaps between modules (4px)
     // Choose the order of the modules
     "modules-left": [
-        "hyprland/workspaces",
-        "hyprland/mode",
+        "clock",
+        "sway/mode",
         "sway/scratchpad",
         "custom/media"
     ],
     "modules-center": [
-        "sway/window",
-        "clock",
-        "bluetooth",
-
+        "hyprland/workspaces"
     ],
     "modules-right": [
         "mpd",
-        "idle_inhibitor",
         "pulseaudio",
-        "battery#bat2",
         "tray",
         "custom/power"
     ],
     // Modules configuration
-     "hyprland/workspaces": {
-         "disable-scroll": true,
-         "all-outputs": true,
-         "warp-on-scroll": false,
-         "format": "{name}: {icon}",
-         "format-icons": {
-             "1": "M",
-             "2": "A",
-             "3": "N",
-             "4": "D",
-             "5": "R",
-             "6": "I",
-             "7": "V",
-             "8": "A"
-         }
-     },
+    "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "default": "",
+      "active": ""
+    },
+    "persistent-workspaces": {
+      "*":4
+    },
+    "disable-scroll": true,
+    "all-outputs": true,
+    "show-special": true
+  },
     "keyboard-state": {
         "numlock": true,
         "capslock": true,
@@ -99,32 +91,12 @@
         // "icon-size": 21,
         "spacing": 10
     },
-        "clock": {
-        "format": "{:%I:%M %p}  ",
-        "format-alt": "{:%d -%m,  %Y (%R)}  ",
-        "tooltip-format": "<tt><small>{calendar}</small></tt>",
-        "calendar": {
-                    "mode"          : "year",
-                    "mode-mon-col"  : 3,
-                    "weeks-pos"     : "right",
-                    "on-scroll"     : 1,
-                    "format": {
-                              "months":     "<span color='#ffead3'><b>{}</b></span>",
-                              "days":       "<span color='#ecc6d9'><b>{}</b></span>",
-                              "weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
-                              "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
-                              "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
-                              }
-                    },
-        "actions":  {
-                    "on-click-right": "mode",
-                    "on-scroll-up": "tz_up",
-                    "on-scroll-down": "tz_down",
-                    "on-scroll-up": "shift_up",
-                    "on-scroll-down": "shift_down"
-                    }
-
-    },
+      "clock": {
+    "interval": 60,
+    "tooltip": true,
+    "format": "{:%I:%M %p}",
+    "tooltip-format": "{:%m-%d-%Y}",
+},
     "cpu": {
         "format": "{usage}% ",
         "tooltip": false
@@ -225,6 +197,5 @@
 			"suspend": "systemctl suspend",
 			"hibernate": "systemctl hibernate"
 		}
-   
+    }
 }
-
